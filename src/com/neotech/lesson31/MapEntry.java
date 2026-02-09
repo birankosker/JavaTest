@@ -1,0 +1,50 @@
+package com.neotech.lesson31;
+
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.Set;
+
+public class MapEntry {
+	
+	public static void main(String[] args) {
+		
+		Map<String, Integer> months = new LinkedHashMap<>();
+		
+		months.put("January", 31);
+		months.put("February", 28);
+		months.put("March", 31);
+		
+		System.out.println(months);
+		
+		//[January, February, March] set of keys
+		// [31, 28, 31] collection of values
+		
+		// we can say that Map is made up of Entry objects
+		
+		//an Entry is represented with an Entry <K, V> object
+		//in this case, Entry<String, Integer>
+		
+		Set<Entry<String, Integer>> entries = months.entrySet();
+		System.out.println(entries);
+		
+		for(Entry<String, Integer> entry : entries) {
+			System.out.println(entry.getKey() + " = " + entry.getValue());
+		}
+		
+		//can i use an iterator on the entries? yes
+		Iterator<Entry<String, Integer>> it = entries.iterator();
+		
+		while(it.hasNext()) {
+			
+			Entry<String, Integer> entry = it.next();
+			
+			System.out.println("This is the entry object: " + entry);
+			
+			System.out.println(entry.getKey() + " -->" + entry.getValue());
+		}
+		
+	}
+
+}
